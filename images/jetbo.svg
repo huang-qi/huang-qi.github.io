@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" fill="none">
+  <title>JetBO conceptual illustration</title>
+  <rect width="360" height="270" fill="#10243f"/>
+  <pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24"><circle cx="2" cy="2" r="1.1" fill="#b8c6dd" opacity=".25"/></pattern>
+  <rect width="360" height="270" fill="url(#grid)"/>
+  <path d="M18 158C67 105 73 62 121 99S185 181 236 99S298 13 342 77V152C298 83 274 85 236 137S174 221 121 143S63 149 18 205Z" fill="#729ec7" opacity=".22"/>
+  <path d="M18 183Q115 2 195 114T342 86" stroke="#f4efe3" stroke-dasharray="6 6" opacity=".75" stroke-width="2"/>
+  <path d="M18 181C65 132 78 66 121 121S183 199 236 118S296 51 342 115" stroke="#ddb96e" stroke-width="3"/>
+  <g fill="#10243f" stroke="#ddb96e" stroke-width="3"><circle cx="18" cy="181" r="6"/><circle cx="121" cy="121" r="6"/><circle cx="236" cy="118" r="6"/><circle cx="342" cy="115" r="6"/></g>
+  <text x="23" y="247" font-family="Georgia,serif" font-size="36" fill="#f4efe3" font-style="italic">JetBO</text>
+  <g font-family="monospace" font-size="13" fill="#c4cede"><path d="M168 219h35" stroke="#f4efe3" stroke-dasharray="6 4" stroke-width="2"/><text x="215" y="223">Prior</text><path d="M168 242h35" stroke="#ddb96e" stroke-width="3"/><text x="215" y="246">Updated model</text></g>
+</svg>
