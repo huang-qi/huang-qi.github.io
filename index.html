@@ -204,14 +204,19 @@
   .steps>div{border:1px solid var(--line);border-radius:14px;padding:26px 23px;background:var(--card)}
   .steps .ic{color:var(--accent);margin-bottom:14px}
   .steps p,.selected p{font-size:15px;line-height:1.7;color:var(--muted);margin:8px 0}
-  .more,.selected a,.role{display:inline-block;color:var(--accent);font:13px/1.6 var(--mono);margin-top:20px}
+  .more,.selected a,.selected summary,.role{display:inline-block;color:var(--accent);font:13px/1.6 var(--mono);margin-top:20px}
   /* Projects & papers */
   .selected{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,58px)}
   .selected article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line);padding-top:24px}
   .selected .mono,.film .mono{color:var(--accent)}
   .selected h3{font:600 clamp(28px,3vw,38px)/1.2 var(--latin);margin:19px 0 4px}
   .selected p{flex:1;color:var(--ink)}
-  .selected a,.role{font-size:12px;text-wrap:balance}
+  .selected a,.selected summary,.role{font-size:12px;text-wrap:balance}
+  .selected summary{cursor:pointer;border-bottom:1px solid currentColor}
+  .selected summary::-webkit-details-marker{display:none}
+  .selected summary::after{content:" +"}
+  .selected details[open] summary::after{content:" −"}
+  .selected details p{font-size:14px;margin:12px 0 0}
   .pub{align-items:start}
   .pub .thumb{background:#fff}
   .pub .thumb img{object-fit:contain}
@@ -258,7 +263,7 @@
     .film,.selected{grid-template-columns:1fr}
     .selected article{padding-top:17px}
     .selected h3{margin-top:10px}
-    .selected a,.role{margin-top:7px}
+    .selected a,.selected summary,.role{margin-top:7px}
     .sh{gap:12px}
     .brief li{grid-template-columns:1fr;gap:5px}
     .brief li>:first-child{padding-top:0}
@@ -330,7 +335,7 @@
 <section class="hero dark" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap hero-in" style="color:var(--ink)">
-    <p class="eyebrow mono">Postdoctoral Researcher · SIMIT, CAS<br>Visiting Scholar · Shanghai AI Laboratory</p>
+    <p class="eyebrow mono">Postdoctoral Researcher @ SIMIT, CAS<br>Visiting Scholar @ Shanghai AI Laboratory</p>
     <h1>Qi Huang<span class="zh" lang="zh-CN">黄琪</span></h1>
     <div class="rule"></div>
     <p class="tag">I build AI for scientific discovery and engineering.</p>
@@ -362,9 +367,8 @@
   <div class="wrap">
     <div class="sh"><span class="mono">02</span><h2>News</h2></div>
     <ul class="brief">
-      <li><time datetime="2026-12-15">15 Dec 2026</time><span>JetBO release · <a href="https://doi.org/10.5281/zenodo.25173533">Extended paper</a> · <a href="https://github.com/huang-qi/JetBO">Code</a></span></li>
-      <li><time datetime="2026-12-02">02 Dec 2026</time><span><a href="#jetbo">JetBO</a> was accepted to the Main Technical Track of AAAI-27.</span></li>
-      <li><time datetime="2026-05-08">08 May 2026</time><span>Talk at SIMIT on AI agents for coding, literature reviews and research management.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span>My short film <a href="#beyond"><em>I Really Am Chinese</em></a> trended on Bilibili.</span></li>
+      <li><time datetime="2026-12">Dec 2026</time><span><a href="#jetbo">JetBO</a> was accepted to the AAAI-27 Main Technical Track.</span></li>
     </ul>
   </div>
 </section>
@@ -435,7 +439,6 @@
         <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Predict</b><p>Calculate how much material each polishing step will remove.</p></div>
         <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>Adjust</b><p>Choose settings that reduce variation across the wafer.</p></div>
       </div>
-      <a class="more" href="#wafer">See the wafer metrology project ↓</a>
     </div>
     <div class="topic" id="agents">
       <div class="rs">
@@ -476,17 +479,21 @@
         <p>We tested Bayesian optimization with language model priors on five scientific and engineering tasks.</p>
         <a href="#jetbo">Paper and code ↓</a>
       </article>
+      <article id="semione">
+        <span class="mono">02 / Language models</span>
+        <h3>SemiOne</h3>
+        <p>A large language model for semiconductor manufacturing. SemiOne explains process mechanisms, checks calculations, and identifies which conclusions still hold when conditions change.</p>
+        <details>
+          <summary>EUV lithography example</summary>
+          <p><strong>If the light source delivers twice the power, does the printed line get twice as wide?</strong></p>
+          <p>With optical transmission, spectrum, exposure time, and illuminated area held fixed, the dose at the wafer doubles. Predicting the linewidth also requires the photoresist’s response to dose.</p>
+        </details>
+      </article>
       <article>
-        <span class="mono">02 / Materials</span>
+        <span class="mono">03 / Materials</span>
         <h3>PolySlurry</h3>
         <p>I led the development of a platform that links slurry ingredients and polishing conditions to measured performance.</p>
         <span class="role">Technical lead · Industry pilot</span>
-      </article>
-      <article id="wafer">
-        <span class="mono">03 / Manufacturing</span>
-        <h3>Wafer metrology</h3>
-        <p>In our trials, reconstructing wafer profiles from sparse samples cut measurement time from about three minutes to ten seconds per wafer.</p>
-        <span class="role">Algorithm development</span>
       </article>
     </div>
   </div>
