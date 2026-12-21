@@ -1,9 +1,24 @@
 (function(){
 'use strict';
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
 function clamp(x,a,b){return x<a?a:x>b?b:x;}
 
+var page=document.documentElement;
+if(page.classList.contains('waiting')){
+  var images=$$('.plates img');
+  function startCover(){
+    if(images.every(function(image){return image.complete;}))page.classList.remove('waiting');
+  }
+  images.forEach(function(image){
+    if(!image.complete){
+      image.addEventListener('load',startCover,{once:true});
+      image.addEventListener('error',startCover,{once:true});
+    }
+  });
+  startCover();
+  document.addEventListener('focusin',function(){page.classList.remove('opening','waiting');},{once:true});
+}
 var menu=document.querySelector('.menu'),nav=document.getElementById('nav'),menuLabel=menu.textContent;
 function toggleMenu(open){
   menu.setAttribute('aria-expanded',String(open));
@@ -146,68 +161,28 @@ function readingAnchor(){
 }
 $$('.language').forEach(function(link){
   if(location.protocol==='file:')link.href+='index.html';
-  function update(){link.hash=readingAnchor();}
+  function update(){link.hash=readingAnchor()||'top';}
   link.addEventListener('click',update);
   link.addEventListener('focus',update);
   link.addEventListener('pointerenter',update);
 });
-var spy=new IntersectionObserver(function(es){
-  es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});});
-},{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(function(s){spy.observe(s);});
-
-/* 首屏：晶格 + 沿键传递的信号（克制版） */
-var hero=document.getElementById('top'),cv=document.getElementById('field'),fx=cv.getContext('2d');
-var INK='241,236,224',ACC='217,180,106';
-var HW=0,HH=0,at=[],ed=[],pulses=[],cx=0,cy=0,la=40,vis=true,P={x:0,y:0,t:-99,m:false};
-addEventListener('pointermove',function(e){P.x=e.clientX;P.y=e.clientY;P.t=performance.now()/1000;P.m=true;},{passive:true});
-function build(){
-  var d=Math.min(devicePixelRatio||1,2);HW=hero.clientWidth;HH=hero.clientHeight;
-  cv.width=Math.round(HW*d);cv.height=Math.round(HH*d);fx.setTransform(d,0,0,d,0,0);
-  var small=HW<760,nx=small?7:11,ny=small?8:7,nz=small?3:4;
-  la=small?Math.min(HW*0.1,HH*0.06):Math.min(HW*0.06,HH*0.1);
-  cx=small?HW*0.5:HW*0.74;cy=small?HH*0.7:HH*0.5;
-  at=[];ed=[];var idx={},i,j,k;
-  for(i=0;i<nx;i++)for(j=0;j<ny;j++)for(k=0;k<nz;k++){idx[i+','+j+','+k]=at.length;at.push({x:(i-(nx-1)/2)*la,y:(j-(ny-1)/2)*la,z:(k-(nz-1)/2)*la,ox:0,oy:0,vx:0,vy:0,g:0,nb:[],sx:0,sy:0,sc:1,n:0});}
-  for(i=0;i<nx;i++)for(j=0;j<ny;j++)for(k=0;k<nz;k++){
-    var a=idx[i+','+j+','+k];
-    [[1,0,0],[0,1,0],[0,0,1]].forEach(function(dd){var b=idx[(i+dd[0])+','+(j+dd[1])+','+(k+dd[2])];if(b!==undefined){ed.push([a,b]);at[a].nb.push(b);at[b].nb.push(a);}});
-  }
-  pulses=[];for(i=0;i<(small?4:7);i++){var s=Math.floor(Math.random()*at.length);pulses.push({a:s,b:at[s].nb[0],u:Math.random()});}
+function highlightSection(){
+  var current=secs.filter(function(section){
+    return section.getBoundingClientRect().top<=innerHeight*.33;
+  }).pop();
+  links.forEach(function(link){link.classList.toggle('on',!!current&&link.hash==='#'+current.id);});
+  nav.classList.toggle('paper',window.scrollY>32);
 }
-var last=0;
-function frame(ts){
-  requestAnimationFrame(frame);
-  if(!vis||!at.length)return;
-  var t=ts/1000,dt=Math.min(t-(last||t),0.03);last=t;
-  var rect=cv.getBoundingClientRect(),act=P.m&&(t-P.t)<2.5,px,py,str;
-  if(act){px=P.x-rect.left;py=P.y-rect.top;str=1;}else{px=cx+Math.sin(t*0.35)*HW*0.12;py=cy+Math.cos(t*0.27)*HH*0.14;str=reduce?0:0.3;}
-  var rot=reduce?0.5:t*0.05,tilt=-0.42,cA=Math.cos(rot),sA=Math.sin(rot),cT=Math.cos(tilt),sT=Math.sin(tilt),f0=HW*1.2,RR=clamp(HW*0.11,110,180),i,A,B;
-  for(i=0;i<at.length;i++){
-    A=at[i];var x1=A.x*cA+A.z*sA,z1=-A.x*sA+A.z*cA,y1=A.y*cT-z1*sT,z2=A.y*sT+z1*cT;
-    A.sc=f0/(f0+z2);A.sx=cx+x1*A.sc;A.sy=cy+y1*A.sc;A.n=clamp(0.5-z2/(la*9),0.1,1);
-    var dx=A.sx-px,dy=A.sy-py,d=Math.sqrt(dx*dx+dy*dy);
-    if(d<RR&&d>0.5&&str>0){var f=Math.pow(1-d/RR,2);A.vx+=dx/d*f*1400*str*dt;A.vy+=dy/d*f*1400*str*dt;if(f>0.3)A.g=Math.max(A.g,f*str);}
-    A.vx+=(-A.ox*55-A.vx*5.5)*dt;A.vy+=(-A.oy*55-A.vy*5.5)*dt;A.ox+=A.vx*dt;A.oy+=A.vy*dt;A.g=Math.max(0,A.g-dt*1.6);
-  }
-  fx.clearRect(0,0,HW,HH);fx.lineWidth=1;
-  for(var b=0;b<2;b++){
-    fx.strokeStyle='rgba('+INK+','+(0.06+b*0.1).toFixed(3)+')';fx.beginPath();
-    for(i=0;i<ed.length;i++){A=at[ed[i][0]];B=at[ed[i][1]];if(((A.n+B.n)/2<0.55?0:1)!==b)continue;fx.moveTo(A.sx+A.ox,A.sy+A.oy);fx.lineTo(B.sx+B.ox,B.sy+B.oy);}
-    fx.stroke();
-  }
-  if(!reduce)for(i=0;i<pulses.length;i++){
-    var p=pulses[i];p.u+=dt*1.4;
-    if(p.u>=1){p.u=0;var prev=p.a;p.a=p.b;at[p.a].g=Math.max(at[p.a].g,0.8);var nb=at[p.a].nb;p.b=nb[Math.floor(Math.random()*nb.length)];if(p.b===prev&&nb.length>1)p.b=nb[(nb.indexOf(prev)+1)%nb.length];}
-    A=at[p.a];B=at[p.b];var ax=A.sx+A.ox,ay=A.sy+A.oy,qx=ax+(B.sx+B.ox-ax)*p.u,qy=ay+(B.sy+B.oy-ay)*p.u;
-    fx.strokeStyle='rgba('+ACC+',0.85)';fx.lineWidth=1.5;fx.beginPath();fx.moveTo(ax,ay);fx.lineTo(qx,qy);fx.stroke();
-  }
-  for(i=0;i<at.length;i++){
-    A=at[i];fx.fillStyle='rgba('+INK+','+(0.22+0.6*A.n).toFixed(3)+')';fx.beginPath();fx.arc(A.sx+A.ox,A.sy+A.oy,(1+1.2*A.n)*A.sc,0,6.2832);fx.fill();
-    if(A.g>0.03){fx.fillStyle='rgba('+ACC+','+(A.g*0.9).toFixed(3)+')';fx.beginPath();fx.arc(A.sx+A.ox,A.sy+A.oy,2.2+A.g*4.5,0,6.2832);fx.fill();}
+var pending=false;
+function onScroll(){
+  page.classList.remove('opening','waiting');
+  if(!pending){
+    pending=true;
+    requestAnimationFrame(function(){pending=false;highlightSection();});
   }
 }
-new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(hero);
-var rz2=0;addEventListener('resize',function(){cancelAnimationFrame(rz2);rz2=requestAnimationFrame(build);});
-build();requestAnimationFrame(frame);
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',highlightSection);
+window.addEventListener('pageshow',highlightSection);
+highlightSection();
 })();

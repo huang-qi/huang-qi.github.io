@@ -18,10 +18,15 @@
 <meta property="og:image:width" content="1254">
 <meta property="og:image:height" content="1254">
 <meta property="og:image:alt" content="黄琪">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/newsreader-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="../images/silicon-horizon.webp">
+<link rel="stylesheet" href="../assets/css/home.css?v=plates2">
+<script>
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('opening','waiting');
+  setTimeout(function(){document.documentElement.classList.remove('waiting');},1500);
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#about">跳到正文</a>
@@ -49,7 +54,12 @@
 
 <header class="nav dark" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" lang="en">Q. Huang</a>
+    <a class="brand" href="#top" aria-label="黄琪 · 返回顶部">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="19" cy="19" r="15.5"/>
+        <path d="M4 21Q19 16 34 21M5.5 25Q19 20.5 32.5 25M9 29Q19 26 29 29M23 24L36 37"/>
+      </svg>
+    </a>
     <a class="language" lang="en" hreflang="en" href="../" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
     <button type="button" class="menu" data-close="关闭" aria-expanded="false" aria-controls="sections">菜单</button>
     <nav class="links" id="sections" aria-label="网站导航">
@@ -68,19 +78,27 @@
 
 <main>
 <section class="hero dark" id="top">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="wrap hero-in" style="color:var(--ink)">
-    <p class="eyebrow mono">博士后 @ 中国科学院上海微系统所<br>访问学者 @ 上海人工智能实验室</p>
-    <h1>黄琪<span lang="en">Qi Huang</span></h1>
-    <div class="rule"></div>
-    <p class="tag">面向科学发现与<span>工程研发的人工智能</span></p>
-    <div class="actions">
-      <a class="btn primary" href="#jetbo">JetBO · AAAI-27 ↓</a>
-      <a class="btn" href="mailto:huangqi@mail.sim.ac.cn">邮箱</a>
-      <a class="btn" href="https://github.com/huang-qi" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://orcid.org/0009-0002-7302-329X" target="_blank" rel="noopener">ORCID</a>
+  <div class="plates" aria-hidden="true">
+    <img class="wafer-sky" src="../images/silicon-horizon.webp" fetchpriority="high" alt="">
+    <img class="leaf plate-l" src="../images/silicon-mask.webp" alt="">
+    <img class="leaf plate-r" src="../images/silicon-section.webp" alt="">
+  </div>
+  <div class="title-block">
+    <span class="other-name" lang="en">Qi Huang</span>
+    <h1>黄琪</h1>
+  </div>
+  <div class="bio-block">
+    <p class="appointments">博士后 @ 中国科学院上海微系统所<br>访问学者 @ 上海人工智能实验室</p>
+    <div class="contact-strip">
+      <a href="#jetbo">JetBO · AAAI-27</a>
+      <a href="mailto:huangqi@mail.sim.ac.cn">邮箱</a>
+      <a href="https://github.com/huang-qi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0009-0002-7302-329X" target="_blank" rel="noopener">ORCID</a>
     </div>
   </div>
+  <a href="#about" class="down" aria-label="关于我">
+    <svg viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2V32M4 23.5l8 9 8-9"/></svg>
+  </a>
 </section>
 
 <section class="s light" id="about">
@@ -353,6 +371,6 @@
 
 <footer class="dark"><div class="wrap"><span>黄琪 · 中国上海</span> <a class="language" lang="en" hreflang="en" href="../" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a> <a href="#top">返回顶部 ↑</a></div></footer>
 
-<script src="../assets/js/home.js"></script>
+<script src="../assets/js/home.js?v=plates2"></script>
 </body>
 </html>
