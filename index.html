@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qi Huang 黄琪 | Postdoctoral Researcher</title>
-<meta name="description" content="Qi Huang (黄琪), postdoctoral researcher at SIMIT, CAS and visiting scholar at Shanghai AI Laboratory. AI for materials discovery, experimental design, and semiconductor manufacturing.">
+<meta name="description" content="Qi Huang (黄琪), postdoctoral researcher at SIMIT, CAS and visiting scholar at Shanghai AI Laboratory. Representation learning for materials, knowledge-guided experimental optimization, scientific data engineering, and AI agents for science.">
 <link rel="canonical" href="https://huang-qi.com/">
 <link rel="alternate" hreflang="en" href="https://huang-qi.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://huang-qi.com/zh/">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Qi Huang">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="images/silicon-horizon.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=plates2">
+<link rel="stylesheet" href="assets/css/home.css?v=directions1">
 <script>
 if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('opening','waiting');
@@ -129,15 +129,15 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   <div class="wrap">
     <div class="sh"><span class="mono">03</span><h2>Research</h2></div>
     <div class="topics" aria-label="Research areas">
-      <a href="#materials">Materials representation</a>
-      <a href="#optimization">Scientific optimization</a>
-      <a href="#manufacturing">AI for semiconductor manufacturing</a>
+      <a href="#materials">Representation learning for materials</a>
+      <a href="#optimization">Knowledge-guided experimental optimization</a>
+      <a href="#data">Scientific data engineering</a>
       <a href="#agents">Agentic scientific discovery</a>
     </div>
     <div class="topic" id="materials">
       <div class="rs">
-        <h3>Multimodal polymer models</h3>
-        <p>We combine molecular graphs, 3D structures and text to predict polymer properties. Physical constraints help the models preserve molecular structure in simulations.</p>
+        <h3>Multimodal representations of polymers</h3>
+        <p>We learn a shared representation of polymers from molecular sequences, graphs, 3D structures, and text to predict material properties. We also use physical constraints in neural force fields to preserve key structural features in coarse-grained simulations.</p>
       </div>
     <div class="dg d1" id="dg1">
       <svg class="dg-lines" aria-hidden="true"></svg>
@@ -169,28 +169,70 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     </div>
     <div class="topic" id="optimization">
       <div class="rs">
-        <h3>Bayesian experimental design</h3>
-        <p>JetBO uses qualitative knowledge of a system to guide the choice of the next experiment when measurements are scarce.</p>
+        <h3>Optimizing scientific and engineering experiments</h3>
+        <p>We formalize domain knowledge as priors for data-driven models. Our goal is to find better experimental conditions with <strong>10 or fewer samples</strong>. JetBO applies this approach to Bayesian optimization.</p>
       </div>
       <div class="steps">
-        <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Describe the task</b><p>Specify the variables and the objective in words.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>Propose a shape</b><p>Ask a language model for likely trends, peaks and interactions.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Fit the prior</b><p>Estimate the strength of each trend from the data.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>Choose a trial</b><p>Use the updated model to select the next experiment.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Formalize knowledge</b><p>Express physical insights and expert knowledge as trends, likely optima, and interactions between variables.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>Build the prior</b><p>Encode these relationships as basis functions. Their weighted sum defines the prior mean of a Gaussian process.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Calibrate with data</b><p>Fit the weights to the observations to determine how strongly each prior shapes the prediction.</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>Choose the next trial</b><p>Use predictions and their uncertainty to choose the next set of experimental conditions.</p></div>
       </div>
       <a class="more" href="#jetbo">Read the JetBO paper ↓</a>
     </div>
-    <div class="topic" id="manufacturing">
+    <div class="topic" id="data">
       <div class="rs">
-        <h3>Wafer profile reconstruction</h3>
-        <p>We reconstruct thickness across a wafer from sparse measurements and predict how pressure, speed and slurry flow affect local removal rates.</p>
+        <h3>From scientific literature to training data</h3>
+        <p>A paper may describe a formulation in the text, list process conditions in a table, and plot measurements in a figure. We match each observation to the right sample and experiment, trace it to its source, and build structured datasets and synthetic training corpora.</p>
       </div>
-      <div class="steps">
-        <div><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><b>Measure</b><p>Sample thickness at selected points on the wafer.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><b>Reconstruct</b><p>Estimate the surface profile between those points.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Predict</b><p>Calculate how much material each polishing step will remove.</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>Adjust</b><p>Choose settings that reduce variation across the wafer.</p></div>
+      <div class="dg data-flow" id="dg-data">
+        <svg class="dg-lines" aria-hidden="true"></svg>
+        <div class="flow-stage">
+          <h4><span>01</span> Collection</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="sources" data-g="nm nt fm ft" data-d="Record the source document, page, and figure or table number so each value can be traced back to its source.">
+              <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+              <b>Scientific literature</b><small>Text, tables, and figures</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>02</span> Multimodal extraction</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="entities" data-g="nm nt" data-d="Agents identify materials, sample IDs, and process parameters in text and tables, then reconcile different names for the same entity.">
+              <svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>
+              <b>Multi-agent named entity recognition</b><small>Materials, samples, and process conditions</small>
+            </div>
+            <div class="cd" tabindex="0" data-id="figures" data-g="fm ft" data-d="Read axes, ticks, and legends, then convert the positions of curves and scatter points into values with units.">
+              <svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>
+              <b>Fig2Data</b><small>Numerical data from plots</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>03</span> Cross-modal alignment</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="align" data-g="nm nt fm ft" data-d="Use sample IDs and process conditions to link each plotted series to the matching experiment in the text and tables.">
+              <svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg>
+              <b>Knowledge graph construction</b><small>Link each sample to its conditions and results</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>04</span> Applications</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="structured" data-g="nm fm" data-d="Turn each experiment into a training example with formulation and process parameters as inputs and measured properties as targets.">
+              <svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>
+              <b>Structured scientific data</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Machine learning models</small>
+            </div>
+            <div class="cd" tabindex="0" data-id="synthetic" data-g="nt ft" data-d="Generate question-answer pairs and reasoning examples grounded in experimental evidence for domain-specific language models and research agents.">
+              <svg class="ic" aria-hidden="true"><use href="#i-net"/></svg>
+              <b>Synthetic training corpora</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Domain-specific LLMs and agents</small>
+            </div>
+          </div>
+        </div>
       </div>
+      <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
     </div>
     <div class="topic" id="agents">
       <div class="rs">
@@ -371,6 +413,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 <footer class="dark"><div class="wrap"><span>Qi Huang · Shanghai, China</span> <a class="language" lang="zh-CN" hreflang="zh-CN" href="zh/" aria-label="切换到中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a> <a href="#top">Back to top ↑</a></div></footer>
 
-<script src="assets/js/home.js?v=plates2"></script>
+<script src="assets/js/home.js?v=directions1"></script>
 </body>
 </html>

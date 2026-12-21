@@ -34,7 +34,8 @@ document.addEventListener('keydown',function(e){
 /* Show all four areas when JavaScript is unavailable. */
 var topics=$$('.topics a');
 document.querySelector('.topics').setAttribute('role','tablist');
-function showTopic(active){
+function showTopic(active,updateURL){
+  if(updateURL&&location.hash!==active.hash)history.replaceState(history.state,'',active.hash);
   topics.forEach(function(tab){
     var selected=tab===active;
     tab.setAttribute('aria-selected',String(selected));
@@ -50,20 +51,25 @@ topics.forEach(function(tab,i){
   panel.setAttribute('role','tabpanel');
   panel.setAttribute('aria-labelledby',tab.id);
   panel.tabIndex=0;
-  tab.addEventListener('click',function(e){e.preventDefault();showTopic(tab);});
+  tab.addEventListener('click',function(e){e.preventDefault();showTopic(tab,true);});
   tab.addEventListener('keydown',function(e){
     var keys={ArrowRight:(i+1)%topics.length,ArrowLeft:(i+topics.length-1)%topics.length,Home:0,End:topics.length-1,' ':i};
     if(!Object.prototype.hasOwnProperty.call(keys,e.key))return;
     e.preventDefault();
     var next=topics[keys[e.key]];
-    showTopic(next);next.focus();
+    showTopic(next,true);next.focus();
   });
 });
-var initialTopic=topics.find(function(t){return t.hash===location.hash;});
-showTopic(initialTopic||topics[0]);
-if(initialTopic)window.addEventListener('load',function(){
+function openLinkedTopic(){
+  var active=topics.find(function(tab){return tab.hash===location.hash;});
+  if(!active)return;
+  showTopic(active);
+  active.focus({preventScroll:true});
   document.getElementById('research').scrollIntoView({behavior:'instant'});
-});
+}
+showTopic(topics.find(function(tab){return tab.hash===location.hash;})||topics[0]);
+window.addEventListener('load',openLinkedTopic);
+window.addEventListener('hashchange',openLinkedTopic);
 
 /* 图片加载失败时显示占位（不会出现破图） */
 $$('.photo,.thumb').forEach(function(box){
@@ -131,6 +137,12 @@ setupDG('dg1',[
   ['core','pred','smiles graph conf know',{si:[0,2]}],['core','ff','smiles graph conf know prior',{si:[1,2]}],
   ['prior','core','prior'],['prior','ff','prior']
 ]);
+// Path tags pair an extraction method (n: entities, f: figures) with a use (m: ML, t: training text).
+setupDG('dg-data',[
+  ['sources','entities','nm nt',{si:[0,2]}],['sources','figures','fm ft',{si:[1,2]}],
+  ['entities','align','nm nt',{di:[0,2]}],['figures','align','fm ft',{di:[1,2]}],
+  ['align','structured','nm fm',{si:[0,2]}],['align','synthetic','nt ft',{si:[1,2]}]
+]);
 setupDG('dg2',[
   ['kg','agent','t1'],['simt','agent','t2'],['mod','agent','t3'],['opt','agent','t4'],
   ['agent','lit','s1'],['agent','dat','s2'],['agent','msim','s3'],['agent','popt','s4'],
@@ -150,7 +162,7 @@ function readingAnchor(){
   if(!section||section.id==='top')return '';
   if(section.id==='research'){
     var current=topics.find(function(tab){return tab.getAttribute('aria-selected')==='true';});
-    if(current&&current!==topics[0])return current.hash.slice(1);
+    if(current)return current.hash.slice(1);
   }
   if(section.id==='publications'&&section.getBoundingClientRect().top<0){
     var paper=papers.find(function(p){var box=p.getBoundingClientRect();return box.top<=line&&box.bottom>line;});

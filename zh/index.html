@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>黄琪 Qi Huang | 科学智能与半导体制造</title>
-<meta name="description" content="黄琪，中国科学院上海微系统所博士后、上海人工智能实验室访问学者。研究方向包括材料表征、贝叶斯优化、半导体制造与科研智能体。">
+<meta name="description" content="黄琪，中国科学院上海微系统所博士后、上海人工智能实验室访问学者。研究方向包括材料表征学习、知识建模下的科学与工程实验优化、科学数据工程与科研智能体。">
 <link rel="canonical" href="https://huang-qi.com/zh/">
 <link rel="alternate" hreflang="en" href="https://huang-qi.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://huang-qi.com/zh/">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="黄琪">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/newsreader-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="../images/silicon-horizon.webp">
-<link rel="stylesheet" href="../assets/css/home.css?v=plates2">
+<link rel="stylesheet" href="../assets/css/home.css?v=directions1">
 <script>
 if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.documentElement.classList.add('opening','waiting');
@@ -129,15 +129,15 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   <div class="wrap">
     <div class="sh"><span class="mono">03</span><h2>研究方向</h2></div>
     <div class="topics" aria-label="研究方向">
-      <a href="#materials">材料表征</a>
-      <a href="#optimization">科学实验优化</a>
-      <a href="#manufacturing">半导体智能制造</a>
+      <a href="#materials">材料表征学习</a>
+      <a href="#optimization">知识建模下的科学与工程实验优化</a>
+      <a href="#data">科学数据工程</a>
       <a href="#agents">科研智能体</a>
     </div>
     <div class="topic" id="materials">
       <div class="rs">
-        <h3>聚合物多模态建模</h3>
-        <p>我们结合分子图、三维构象和文本信息预测聚合物性质，并在分子模拟中引入物理约束，让模型更准确地还原分子结构。</p>
+        <h3>聚合物的多模态表征学习</h3>
+        <p>我们从分子序列、分子图、三维构象和文本中学习聚合物的统一表征，用于性质预测。构建神经网络力场时，我们引入物理约束，让粗粒化模拟保留关键的分子结构特征。</p>
       </div>
     <div class="dg d1" id="dg1">
       <svg class="dg-lines" aria-hidden="true"></svg>
@@ -169,28 +169,70 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     </div>
     <div class="topic" id="optimization">
       <div class="rs">
-        <h3>贝叶斯实验设计</h3>
-        <p>实验数据有限时，JetBO 利用已有的定性知识，帮助研究人员选择下一组实验条件。</p>
+        <h3>极小样本下的实验优化</h3>
+        <p>我们将领域知识形式化为先验，引入数据驱动模型，目标是用<strong>不超过 10 个实验样本</strong>找到更优的参数组合。JetBO 将这一方法用于贝叶斯优化。</p>
       </div>
       <div class="steps">
-        <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>描述任务</b><p>用自然语言说明可调变量和优化目标。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>判断变化趋势</b><p>让语言模型判断变量的影响趋势、可能的极值位置和交互作用。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>拟合先验</b><p>根据已有观测估计每种趋势的影响强度。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>选择下一组实验</b><p>用更新后的模型选出下一组实验条件。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>知识形式化</b><p>把专家经验和物理规律表示为变量的变化趋势、极值位置与交互关系。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>引入模型先验</b><p>将这些关系编码为基函数，用它们的加权和构造高斯过程的先验均值。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>用数据校准</b><p>根据实验观测估计各项权重，调整不同先验对预测的影响。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>选择实验条件</b><p>结合预测值和不确定性，选择下一组最值得验证的实验条件。</p></div>
       </div>
       <a class="more" href="#jetbo">查看 JetBO 论文 ↓</a>
     </div>
-    <div class="topic" id="manufacturing">
+    <div class="topic" id="data">
       <div class="rs">
-        <h3>晶圆形貌重建</h3>
-        <p>我们从少量测点重建整片晶圆的厚度分布，并预测压力、转速和抛光液流量对局部去除速率的影响。</p>
+        <h3>从科学文献到训练数据</h3>
+        <p>同一组实验的材料配方、工艺条件和测量结果，往往分散在正文、表格和曲线图中。我们按样品和实验逐一对齐这些信息，保留出处，再分别构建结构化科学数据和合成语料。</p>
       </div>
-      <div class="steps">
-        <div><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><b>采样</b><p>在选定的晶圆位置测量厚度。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><b>重建</b><p>由测点数据估计整片晶圆的表面形貌。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>预测</b><p>计算各道抛光工序在不同位置的材料去除量。</p></div>
-        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>调参</b><p>调整工艺参数，减小片内厚度差异。</p></div>
+      <div class="dg data-flow" id="dg-data">
+        <svg class="dg-lines" aria-hidden="true"></svg>
+        <div class="flow-stage">
+          <h4><span>01</span> 数据采集</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="sources" data-g="nm nt fm ft" data-d="采集原始文档，记录文献标识、页码和图表编号，使每个数据点都能追溯到原文。">
+              <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+              <b>科学文献</b><small>正文、表格、图像</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>02</span> 多模态数据提取</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="entities" data-g="nm nt" data-d="多个智能体协作识别正文与表格中的材料名、样品编号和工艺参数，核对同一实体的不同写法。">
+              <svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>
+              <b>基于多智能体的命名实体识别</b><small>材料、样品与工艺条件</small>
+            </div>
+            <div class="cd" tabindex="0" data-id="figures" data-g="fm ft" data-d="解析坐标轴、刻度与图例，把曲线和散点的像素位置换算成带单位的数值。">
+              <svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>
+              <b>Fig2Data</b><small>从图表中还原数值</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>03</span> 跨模态对齐</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="align" data-g="nm nt fm ft" data-d="以样品编号和实验条件为依据，把图中的曲线与表格、正文中的同一组实验关联起来。">
+              <svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg>
+              <b>知识图谱构建</b><small>样品、条件与结果一一对应</small>
+            </div>
+          </div>
+        </div>
+        <div class="flow-stage">
+          <h4><span>04</span> 数据应用</h4>
+          <div class="col">
+            <div class="cd" tabindex="0" data-id="structured" data-g="nm fm" data-d="把每组实验整理为可建模的样本，以配方和工艺参数为输入，以实测材料性质为预测目标。">
+              <svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>
+              <b>结构化科学数据</b><small><span class="flow-arrow" aria-hidden="true">→ </span>机器学习建模</small>
+            </div>
+            <div class="cd" tabindex="0" data-id="synthetic" data-g="nt ft" data-d="依据可追溯的实验事实生成问答和推理样本，用于训练领域大语言模型和科研智能体。">
+              <svg class="ic" aria-hidden="true"><use href="#i-net"/></svg>
+              <b>合成语料</b><small><span class="flow-arrow" aria-hidden="true">→ </span>垂域大模型与智能体</small>
+            </div>
+          </div>
+        </div>
       </div>
+      <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
     </div>
     <div class="topic" id="agents">
       <div class="rs">
@@ -371,6 +413,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 <footer class="dark"><div class="wrap"><span>黄琪 · 中国上海</span> <a class="language" lang="en" hreflang="en" href="../" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a> <a href="#top">返回顶部 ↑</a></div></footer>
 
-<script src="../assets/js/home.js?v=plates2"></script>
+<script src="../assets/js/home.js?v=directions1"></script>
 </body>
 </html>
