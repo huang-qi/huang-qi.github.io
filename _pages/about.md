@@ -33,7 +33,7 @@ Materials development involves a long decision chain spanning literature retriev
 2. **Q. Huang** et al., "Hierarchical deep potential with structure constraints for efficient coarse-grained modeling," *Journal of Chemical Information and Modeling*, vol. 65, no. 7, pp. 3203–3214, 2025.
 3. **Q. Huang** et al., "Enhancing copolymer property prediction through the weighted-chained-SMILES machine learning framework," *ACS Applied Polymer Materials*, vol. 6, no. 7, pp. 3666–3675, 2024.
 
-→ Full list on the [Publications](/publications/) page. &nbsp;&nbsp;[[Download CV](/files/cv.pdf)]
+→ Full list on the [Publications](/publications/) page.
 
 </div>
 
@@ -61,6 +61,6 @@ Materials development involves a long decision chain spanning literature retriev
 2. **黄琪** 等，"Hierarchical deep potential with structure constraints for efficient coarse-grained modeling"，*Journal of Chemical Information and Modeling*，vol. 65，no. 7，pp. 3203–3214，2025。
 3. **黄琪** 等，"Enhancing copolymer property prediction through the weighted-chained-SMILES machine learning framework"，*ACS Applied Polymer Materials*，vol. 6，no. 7，pp. 3666–3675，2024。
 
-→ 完整列表见 [Publications](/publications/) 页面。&nbsp;&nbsp;[[下载简历](/files/cv.pdf)]
+→ 完整列表见 [Publications](/publications/) 页面。
 
 </div>

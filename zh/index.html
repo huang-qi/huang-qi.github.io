@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黄琪 Qi Huang | 科学智能与半导体制造</title>
+<meta name="description" content="黄琪，中国科学院上海微系统所博士后、上海人工智能实验室访问学者。研究方向包括材料表征、贝叶斯优化、半导体制造与科研智能体。">
+<link rel="canonical" href="https://huang-qi.com/zh/">
+<link rel="alternate" hreflang="en" href="https://huang-qi.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://huang-qi.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://huang-qi.com/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="黄琪 · 科学智能与半导体制造">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huang-qi.com/zh/">
+<meta property="og:image" content="https://huang-qi.com/images/qibo.png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="黄琪">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/home.css">
+</head>
+<body>
+<a class="skip" href="#about">跳到正文</a>
+
+<!-- 图标库：每个图标对应一个具体的科学概念 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-smiles" viewBox="0 0 48 48"><path d="M13 10H7v28h6M35 10h6v28h-6"/><text x="24" y="28" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="currentColor" stroke="none">CC(=O)</text></symbol>
+  <symbol id="i-graph" viewBox="0 0 48 48"><path d="M24 8L35 14.5V27.5L24 34L13 27.5V14.5Z"/><circle cx="24" cy="21" r="6.5" stroke-dasharray="2 2.4"/><path d="M35 27.5L42 32M13 14.5L7 11"/><g fill="currentColor" stroke="none"><circle cx="24" cy="8" r="2.4"/><circle cx="35" cy="14.5" r="2.4"/><circle cx="35" cy="27.5" r="2.4"/><circle cx="24" cy="34" r="2.4"/><circle cx="13" cy="27.5" r="2.4"/><circle cx="13" cy="14.5" r="2.4"/><circle cx="42" cy="32" r="2.4"/><circle cx="7" cy="11" r="2.4"/></g></symbol>
+  <symbol id="i-3d" viewBox="0 0 48 48"><path d="M24 5L41 15V33L24 43L7 33V15Z"/><path d="M24 24V43M24 24L7 15M24 24L41 15"/><g fill="currentColor" stroke="none"><circle cx="24" cy="24" r="4"/><circle cx="7" cy="15" r="2.6"/><circle cx="41" cy="15" r="2.6"/><circle cx="24" cy="43" r="2.6"/><circle cx="24" cy="5" r="2.2"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 14C18 11 11 11 6 13V37C11 35 18 35 24 38C30 35 37 35 42 37V13C37 11 30 11 24 14ZM24 14V38"/><path d="M11 19C14 18.4 17 18.6 20 19.8M11 25C14 24.4 17 24.6 20 25.8M28 19.8C31 18.6 34 18.4 37 19M28 25.8C31 24.6 34 24.4 37 25"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 48 48"><path d="M7 41H42M7 41V7"/><rect x="12" y="27" width="6.5" height="14"/><rect x="22" y="19" width="6.5" height="22"/><rect x="32" y="11" width="6.5" height="30"/><path d="M13 20L24 12L34 6" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-force" viewBox="0 0 48 48"><circle cx="9" cy="33" r="5"/><circle cx="39" cy="33" r="5"/><path d="M14 33l3.5-5.5L21.5 38.5l4-11 4 11L33 33.5"/><path d="M9 23V8M5 12l4-4 4 4M39 23V8M35 12l4-4 4 4"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-kg" viewBox="0 0 48 48"><path d="M24 24L10 11M24 24L38 11M24 24L9 37M24 24L39 37M10 11L24 5L38 11M9 37L39 37"/><g fill="currentColor" stroke="none"><circle cx="24" cy="24" r="4.4"/><circle cx="10" cy="11" r="2.8"/><circle cx="38" cy="11" r="2.8"/><circle cx="24" cy="5" r="2.6"/><circle cx="9" cy="37" r="2.8"/><circle cx="39" cy="37" r="2.8"/></g></symbol>
+  <symbol id="i-sim" viewBox="0 0 48 48"><path d="M5 15C11 4 17 4 24 15S37 26 43 15"/><path d="M12 32H36M12 42H36M12 32V42M24 32V42M36 32V42"/><g fill="currentColor" stroke="none"><circle cx="12" cy="32" r="2.4"/><circle cx="24" cy="32" r="2.4"/><circle cx="36" cy="32" r="2.4"/><circle cx="12" cy="42" r="2.4"/><circle cx="24" cy="42" r="2.4"/><circle cx="36" cy="42" r="2.4"/></g></symbol>
+  <symbol id="i-net" viewBox="0 0 48 48"><path d="M9 12L24 14M9 12L24 24M9 12L24 34M9 24L24 14M9 24L24 24M9 24L24 34M9 36L24 14M9 36L24 24M9 36L24 34M24 14L39 19M24 14L39 29M24 24L39 19M24 24L39 29M24 34L39 19M24 34L39 29" stroke-width="1"/><g fill="var(--bg2)"><circle cx="9" cy="12" r="3.4"/><circle cx="9" cy="24" r="3.4"/><circle cx="9" cy="36" r="3.4"/><circle cx="24" cy="14" r="3.4"/><circle cx="24" cy="24" r="3.4"/><circle cx="24" cy="34" r="3.4"/><circle cx="39" cy="19" r="3.4"/><circle cx="39" cy="29" r="3.4"/></g></symbol>
+  <symbol id="i-opt" viewBox="0 0 48 48"><path d="M6 41H43M6 41V6"/><path d="M8 11C14 38 21 39 25 39S36 34 42 15"/><path d="M25 39V41" /><circle cx="25" cy="39" r="3" fill="currentColor" stroke="none"/><path d="M25 39V28M21 31l4-4 4 4" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/><path d="M29.7 27.3L36 31M18.3 27.3L12 31M24 17.5V9M29.7 20.7L36 17M18.3 20.7L12 17"/><g fill="currentColor" stroke="none"><circle cx="39" cy="33" r="3"/><circle cx="9" cy="33" r="3"/><circle cx="24" cy="6.5" r="3"/><circle cx="39" cy="15" r="3"/><circle cx="9" cy="15" r="3"/><circle cx="24" cy="42" r="3"/></g><path d="M24 30.5V39" /></symbol>
+  <symbol id="i-doc" viewBox="0 0 48 48"><path d="M11 5H29L38 14V43H11ZM29 5V14H38"/><path d="M16 22H33M16 28H33M16 34H26"/></symbol>
+  <symbol id="i-db" viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="15" ry="5.5"/><path d="M9 11V37C9 40 15 43 24 43S39 40 39 37V11"/><path d="M9 24C9 27 15 30 24 30S39 27 39 24"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="7"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/><path d="M24 24L33 15" stroke-dasharray="2 2.4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 48 48"><path d="M7 12H41M7 24H41M7 36H41"/><g fill="var(--bg2)"><circle cx="17" cy="12" r="4"/><circle cx="32" cy="24" r="4"/><circle cx="13" cy="36" r="4"/></g></symbol>
+  <symbol id="i-chip" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M19 5V12M29 5V12M19 36V43M29 36V43M5 19H12M5 29H12M36 19H43M36 29H43"/></symbol>
+</defs></svg>
+
+<header class="nav dark" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" lang="en">Q. Huang</a>
+    <a class="language" lang="en" hreflang="en" href="../" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
+    <button type="button" class="menu" data-close="关闭" aria-expanded="false" aria-controls="sections">菜单</button>
+    <nav class="links" id="sections" aria-label="网站导航">
+      <a href="#about">关于</a>
+      <a href="#news">近况</a>
+      <a href="#research">研究</a>
+      <a href="#projects">项目</a>
+      <a href="#publications">论文</a>
+      <a href="#experience">经历</a>
+      <a href="#awards">荣誉</a>
+      <a href="#beyond">短片</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero dark" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in" style="color:var(--ink)">
+    <p class="eyebrow mono">博士后 @ 中国科学院上海微系统所<br>访问学者 @ 上海人工智能实验室</p>
+    <h1>黄琪<span lang="en">Qi Huang</span></h1>
+    <div class="rule"></div>
+    <p class="tag">面向科学发现与<span>工程研发的人工智能</span></p>
+    <div class="actions">
+      <a class="btn primary" href="#jetbo">JetBO · AAAI-27 ↓</a>
+      <a class="btn" href="mailto:huangqi@mail.sim.ac.cn">邮箱</a>
+      <a class="btn" href="https://github.com/huang-qi" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://orcid.org/0009-0002-7302-329X" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+</section>
+
+<section class="s light" id="about">
+  <div class="wrap">
+    <div class="sh"><span class="mono">01</span><h2>关于我</h2></div>
+    <div class="about">
+      <div class="photo" id="photo"><img src="../images/qibo.png" alt="黄琪" width="1254" height="1254"><span class="ph" aria-hidden="true">黄琪</span></div>
+      <div>
+        <p class="lead">我结合机器学习和物理建模，设计新材料、规划实验，优化半导体制造工艺。</p>
+        <p>我在<a href="https://www.sim.ac.cn/" target="_blank" rel="noopener">中国科学院上海微系统与信息技术研究所</a>从事博士后研究，合作导师为俞文杰研究员。同时，我也是<a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">上海人工智能实验室</a>的访问学者，与郝红霞博士开展合作研究。</p>
+        <p>2025 年，我在上海微系统所完成博士研究，获中国科学院大学工学博士学位。读博期间，我在日本理化学研究所（<a href="https://www.riken.jp/en/research/labs/aip/" target="_blank" rel="noopener">RIKEN AIP</a>）与赵启斌研究员合作，研究聚合物的多模态表征。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s light" id="news">
+  <div class="wrap">
+    <div class="sh"><span class="mono">02</span><h2>近况</h2></div>
+    <ul class="brief">
+      <li><time datetime="2026-12">2026 年 12 月</time><span>我的短片<a href="#beyond">《我真的是一个中国人》</a>登上了 B 站热门。</span></li>
+      <li><time datetime="2026-12">2026 年 12 月</time><span>论文 <a href="#jetbo">JetBO</a> 获 AAAI-27 主会录用。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s dark" id="research">
+  <div class="wrap">
+    <div class="sh"><span class="mono">03</span><h2>研究方向</h2></div>
+    <div class="topics" aria-label="研究方向">
+      <a href="#materials">材料表征</a>
+      <a href="#optimization">科学实验优化</a>
+      <a href="#manufacturing">半导体智能制造</a>
+      <a href="#agents">科研智能体</a>
+    </div>
+    <div class="topic" id="materials">
+      <div class="rs">
+        <h3>聚合物多模态建模</h3>
+        <p>我们结合分子图、三维构象和文本信息预测聚合物性质，并在分子模拟中引入物理约束，让模型更准确地还原分子结构。</p>
+      </div>
+    <div class="dg d1" id="dg1">
+      <svg class="dg-lines" aria-hidden="true"></svg>
+      <div class="col">
+        <div class="cd" tabindex="0" data-id="smiles" data-g="smiles" data-d="SMILES 用一串字符描述分子结构，是模型读取材料信息的方式之一。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-smiles"/></svg></span><span><b>SMILES 序列</b><small class="mn">CC(=O)OC1=CC=CC=C1C(=O)O</small></span></div>
+        <div class="cd" tabindex="0" data-id="graph" data-g="graph" data-d="分子图把原子表示为节点，把化学键表示为边，反映原子间的连接关系。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-graph"/></svg></span><span><b>分子图</b><small>原子、化学键与拓扑结构</small></span></div>
+        <div class="cd" tabindex="0" data-id="conf" data-g="conf" data-d="三维构象描述原子在空间中的相对位置。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-3d"/></svg></span><span><b>三维构象</b><small>空间构型与原子坐标</small></span></div>
+        <div class="cd" tabindex="0" data-id="know" data-g="know" data-d="领域知识以文本形式补充分子结构信息。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b>领域知识</b><small>文本、文献与经验规律</small></span></div>
+      </div>
+      <div class="col">
+        <div class="cd core" tabindex="0" data-id="core" data-g="smiles graph conf know prior" data-d="模型把四类信息整合为统一表征，并引入物理约束。">
+          <svg class="sph" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70"/><ellipse cx="80" cy="80" rx="70" ry="22"/><ellipse cx="80" cy="50" rx="52" ry="15"/><ellipse cx="80" cy="110" rx="52" ry="15"/><ellipse cx="80" cy="80" rx="24" ry="70"/><ellipse cx="80" cy="80" rx="48" ry="70"/><path d="M80 10V150"/><g fill="#D9B46A" stroke="none"><circle cx="46" cy="58" r="3.2"/><circle cx="112" cy="46" r="3.2"/><circle cx="100" cy="106" r="3.2"/><circle cx="58" cy="112" r="3.2"/><circle cx="80" cy="28" r="2.6"/><circle cx="124" cy="82" r="2.6"/><circle cx="34" cy="88" r="2.6"/><circle cx="80" cy="80" r="4.6"/></g></svg>
+          <b>统一的多模态表征</b><small>用一个向量表示一种材料</small></div>
+        <div class="cd" tabindex="0" data-id="prior" data-g="prior" data-d="把已知的物理规律融入材料表征和下游预测任务。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg></span><span><b>物理先验</b><small>将物理机理引入模型</small></span></div>
+      </div>
+      <div class="col">
+        <div class="cd" tabindex="0" data-id="pred" data-g="smiles graph conf know" data-d="用材料表征预测聚合物的玻璃化转变温度等性质。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>性质预测</b><small>聚合物性质预测基准任务</small></span></div>
+        <div class="cd" tabindex="0" data-id="ff" data-g="smiles graph conf know prior" data-d="神经网络力场根据原子构型计算能量和受力，并引入物理先验。">
+          <span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-force"/></svg></span><span><b>神经网络力场</b><small>能量与原子受力</small></span></div>
+      </div>
+    </div>
+    <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
+    </div>
+    <div class="topic" id="optimization">
+      <div class="rs">
+        <h3>贝叶斯实验设计</h3>
+        <p>实验数据有限时，JetBO 利用已有的定性知识，帮助研究人员选择下一组实验条件。</p>
+      </div>
+      <div class="steps">
+        <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>描述任务</b><p>用自然语言说明可调变量和优化目标。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>判断变化趋势</b><p>让语言模型判断变量的影响趋势、可能的极值位置和交互作用。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>拟合先验</b><p>根据已有观测估计每种趋势的影响强度。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>选择下一组实验</b><p>用更新后的模型选出下一组实验条件。</p></div>
+      </div>
+      <a class="more" href="#jetbo">查看 JetBO 论文 ↓</a>
+    </div>
+    <div class="topic" id="manufacturing">
+      <div class="rs">
+        <h3>晶圆形貌重建</h3>
+        <p>我们从少量测点重建整片晶圆的厚度分布，并预测压力、转速和抛光液流量对局部去除速率的影响。</p>
+      </div>
+      <div class="steps">
+        <div><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><b>采样</b><p>在选定的晶圆位置测量厚度。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><b>重建</b><p>由测点数据估计整片晶圆的表面形貌。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>预测</b><p>计算各道抛光工序在不同位置的材料去除量。</p></div>
+        <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>调参</b><p>调整工艺参数，减小片内厚度差异。</p></div>
+      </div>
+    </div>
+    <div class="topic" id="agents">
+      <div class="rs">
+        <h3>抛光液配方设计</h3>
+        <p>PolySlurry 智能体从文献中提取配方和测试条件，结合模拟工具与性质预测模型比较候选配方。</p>
+      </div>
+    <div class="dg d2" id="dg2">
+      <svg class="dg-lines" aria-hidden="true"></svg>
+      <div class="row3">
+        <div class="cd" tabindex="0" data-id="kg" data-g="t1" data-d="智能体查询知识图谱，追溯组分、工艺条件和性能之间的关系。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg></span><span><b>知识图谱</b><small>结构化领域知识</small></span></div>
+        <div class="cd" tabindex="0" data-id="simt" data-g="t2" data-d="智能体调用不同尺度的模拟工具，研究材料在各个尺度上的行为。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-sim"/></svg></span><span><b>跨尺度模拟</b><small>关联不同尺度的模拟结果</small></span></div>
+        <div class="cd" tabindex="0" data-id="mod" data-g="t3" data-d="预测模型估计候选配方的性质。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg></span><span><b>预测模型</b><small>材料性质预测</small></span></div>
+        <div class="cd" tabindex="0" data-id="opt" data-g="t4" data-d="优化算法搜索合适的工艺参数组合。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg></span><span><b>工艺优化算法</b><small>搜索工艺参数组合</small></span></div>
+      </div>
+      <div class="rowA">
+        <div class="cd agent" tabindex="0" data-id="agent" data-g="t1 t2 t3 t4 s1 s2 s3 s4" data-d="智能体根据研发问题调用检索、模拟、预测和优化工具。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg></span><span><b>科研智能体</b><small>按任务选择并调用工具</small></span></div>
+      </div>
+      <div class="rowS">
+        <div class="cd" tabindex="0" data-id="lit" data-g="s1" data-d="检索与材料和工艺相关的文献，找到配方与实验记录。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span><span class="no">01</span><b>文献检索</b></span></div>
+        <div class="cd" tabindex="0" data-id="dat" data-g="s2" data-d="把来自不同来源的组分、测试条件和性能数据对应起来。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></span><span><span class="no">02</span><b>数据整合</b></span></div>
+        <div class="cd" tabindex="0" data-id="msim" data-g="s3" data-d="从原子尺度出发，研究不同尺度上的材料行为。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><span><span class="no">03</span><b>多尺度模拟</b></span></div>
+        <div class="cd" tabindex="0" data-id="popt" data-g="s4" data-d="结合模型结果选择下一组工艺条件。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span><span><span class="no">04</span><b>工艺优化</b></span></div>
+        <div class="cd tag" tabindex="0" data-id="ic" data-g="s4 tag" data-d="这套方法主要用于集成电路材料研发。"><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span><span><b>集成电路材料</b><small>主要应用方向</small></span></div>
+      </div>
+    </div>
+    <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s light" id="projects">
+  <div class="wrap">
+    <div class="sh"><span class="mono">04</span><h2>代表项目</h2></div>
+    <div class="selected">
+      <article>
+        <span class="mono">01 / 优化方法</span>
+        <h3>JetBO</h3>
+        <p>我们在五项科学与工程任务中，检验了语言模型提供的先验知识对贝叶斯优化的影响。</p>
+        <a href="#jetbo">论文与代码 ↓</a>
+      </article>
+      <article id="semione">
+        <span class="mono">02 / 大语言模型</span>
+        <h3>SemiOne</h3>
+        <p>面向半导体制造的大语言模型。SemiOne 能解释工艺机理、核对计算，并判断工艺条件改变后哪些结论依然成立。</p>
+        <details>
+          <summary>查看极紫外光刻示例</summary>
+          <p><strong>极紫外光刻中，光源功率翻倍，曝光后的线宽也会翻倍吗？</strong></p>
+          <p>当光路透过率、光谱、曝光时间和照射面积不变时，晶圆接收的曝光剂量会翻倍。要预测线宽，还需要知道光刻胶对曝光剂量的响应。</p>
+        </details>
+      </article>
+      <article>
+        <span class="mono">03 / 材料研发</span>
+        <h3>PolySlurry</h3>
+        <p>我负责抛光液智能设计平台的技术开发，将配方组分、抛光条件与实测性能一一关联。</p>
+        <span class="role">技术负责人 · 企业试用</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s light alt" id="publications">
+  <div class="wrap">
+    <div class="sh"><span class="mono">05</span><h2>学术论文</h2></div>
+    <article class="pub" id="jetbo">
+      <div class="thumb"><img src="../images/jetbo.svg" alt="JetBO 示意图，虚线为先验曲线，实线为根据观测更新后的模型" loading="lazy"><span class="ph" aria-hidden="true">JetBO</span></div>
+      <div>
+        <div class="meta mono">AAAI-27 · 已录用</div>
+        <h3 lang="en"><a href="https://doi.org/10.5281/zenodo.25173533" target="_blank" rel="noopener">JetBO: Bayesian Optimization with LLM-Elicited 2-Jet Geometry and Data-Adaptive Prior Amplitudes</a></h3>
+        <p class="authors" lang="en"><strong>Qi Huang</strong>, Jiaqi Ren, Jielan Li, Hongxia Hao, Wenjie Yu</p>
+        <p class="venue">主会 · 第一作者</p>
+        <p class="abs">语言模型给出变量的影响趋势和交互关系，再由实验数据确定每种影响的强度。</p>
+        <div class="resources"><a href="https://doi.org/10.5281/zenodo.25173533" target="_blank" rel="noopener">扩展版论文 ↗</a> <a href="https://github.com/huang-qi/JetBO" target="_blank" rel="noopener">代码 ↗</a> <a href="../files/JetBO.bib" download>扩展版引文 · BibTeX ↓</a></div>
+      </div>
+    </article>
+    <article class="pub" id="unipoly">
+      <div class="thumb"><img src="../images/pub_j1.webp" alt="Uni-Poly 聚合物多模态表征框架" loading="lazy"><span class="ph" aria-hidden="true">UniPoly</span></div>
+      <div>
+        <div class="meta mono">共同第一作者</div>
+        <h3 lang="en"><a href="https://doi.org/10.1038/s41524-025-01652-z" target="_blank" rel="noopener">Unified multimodal multidomain polymer representation for property prediction</a></h3>
+        <p class="authors" lang="en"><strong>Qi Huang</strong><sup>†</sup>, Yedi Li<sup>†</sup>, Lei Zhu, Qibin Zhao, Wenjie Yu <span class="equal" lang="zh-CN">† 同等贡献</span></p>
+        <p class="venue">npj Computational Materials · 11, 153 · 2025</p>
+        <p class="abs">Uni-Poly 融合分子结构、数值描述符和文本信息，在多个数据集上预测聚合物性质。</p>
+        <div class="resources"><a href="https://doi.org/10.1038/s41524-025-01652-z" target="_blank" rel="noopener">论文 ↗</a> <a href="../files/UniPoly.bib" download>BibTeX ↓</a></div>
+      </div>
+    </article>
+    <article class="pub" id="hdpsc">
+      <div class="thumb"><img src="../images/pub_j2.webp" alt="HDP-SC 层次化深度势模型" loading="lazy"><span class="ph" aria-hidden="true">HDPSC</span></div>
+      <div>
+        <div class="meta mono">共同第一作者</div>
+        <h3 lang="en"><a href="https://doi.org/10.1021/acs.jcim.4c02042" target="_blank" rel="noopener">Hierarchical Deep Potential with Structure Constraints for Efficient Coarse-Grained Modeling</a></h3>
+        <p class="authors" lang="en"><strong>Qi Huang</strong><sup>†</sup>, Yedi Li<sup>†</sup>, Lei Zhu, Wenjie Yu <span class="equal" lang="zh-CN">† 同等贡献</span></p>
+        <p class="venue">Journal of Chemical Information and Modeling · 65(7), 3203–3214 · 2025</p>
+        <p class="abs">在神经网络势中引入结构约束，提高粗粒化模拟的计算效率，同时保留分子结构的统计特征。</p>
+        <div class="resources"><a href="https://doi.org/10.1021/acs.jcim.4c02042" target="_blank" rel="noopener">论文 ↗</a> <a href="https://github.com/huang-qi/HDP-SC" target="_blank" rel="noopener">代码 ↗</a> <a href="../files/HDPSC.bib" download>BibTeX ↓</a></div>
+      </div>
+    </article>
+    <article class="pub" id="wcs">
+      <div class="thumb"><img src="../images/pub_j3.gif" alt="共聚物的加权链式 SMILES 表征" loading="lazy"><span class="ph" aria-hidden="true">WCS</span></div>
+      <div>
+        <div class="meta mono">共同第一作者</div>
+        <h3 lang="en"><a href="https://doi.org/10.1021/acsapm.3c02715" target="_blank" rel="noopener">Enhancing Copolymer Property Prediction through the Weighted-Chained-SMILES Machine Learning Framework</a></h3>
+        <p class="authors" lang="en"><strong>Qi Huang</strong><sup>†</sup>, Zuowei Chen<sup>†</sup>, Ziwei Lin, Weimin Li, Wenjie Yu, Lei Zhu <span class="equal" lang="zh-CN">† 同等贡献</span></p>
+        <p class="venue">ACS Applied Polymer Materials · 6(7), 3666–3675 · 2024</p>
+        <p class="abs">加权链式 SMILES 对单体序列和组成比例进行编码，使模型能区分由相同单体构成的不同共聚物。</p>
+        <div class="resources"><a href="https://doi.org/10.1021/acsapm.3c02715" target="_blank" rel="noopener">论文 ↗</a> <a href="../files/WCS.bib" download>BibTeX ↓</a></div>
+      </div>
+    </article>
+    <article class="pub" id="polyamines">
+      <div class="thumb"><img src="../images/pub_j4.jpg" alt="多胺在硅片表面的吸附" loading="lazy"><span class="ph" aria-hidden="true">Polyamines</span></div>
+      <div>
+        <div class="meta mono">期刊论文</div>
+        <h3 lang="en"><a href="https://doi.org/10.3390/nano14010127" target="_blank" rel="noopener">Mechanism Exploration of the Effect of Polyamines on the Polishing Rate of Silicon Chemical Mechanical Polishing: A Study Combining Simulations and Experiments</a></h3>
+        <p class="authors" lang="en">Ziwei Lin, Junli Zhu, <strong>Qi Huang</strong>, Lei Zhu, Weimin Li, Wenjie Yu</p>
+        <p class="venue">Nanomaterials · 14(1), 127 · 2024</p>
+        <p class="abs">结合分子模拟和抛光实验，研究多胺如何吸附在硅表面，以及这种吸附对材料去除速率的影响。</p>
+        <div class="resources"><a href="https://doi.org/10.3390/nano14010127" target="_blank" rel="noopener">论文 ↗</a> <a href="../files/Polyamines.bib" download>BibTeX ↓</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="s light" id="experience">
+  <div class="wrap">
+    <div class="sh"><span class="mono">06</span><h2>工作与教育经历</h2></div>
+    <ol class="tl">
+      <li class="now"><div class="when">2025 年 6 月至今</div><div><h3>博士后</h3><p class="org">中国科学院上海微系统与信息技术研究所</p></div></li>
+      <li class="now"><div class="when">2026 年至今</div><div><h3>访问学者（兼职）</h3><p class="org">上海人工智能实验室 · 与郝红霞博士合作</p></div></li>
+      <li><div class="when">2024 年 7 月至 2025 年 3 月</div><div><h3>科研实习生</h3><p class="org">日本理化学研究所 · RIKEN AIP</p></div></li>
+      <li><div class="when">2022 年至 2025 年</div><div><h3>微电子学与固体电子学 · 工学博士</h3><p class="org">中国科学院大学授予学位，中国科学院上海微系统与信息技术研究所培养</p></div></li>
+      <li><div class="when">2021 年至 2022 年</div><div><h3>科研实习生</h3><p class="org">上海集成电路材料研究院 · 计算实验室</p></div></li>
+      <li><div class="when">2020 年至 2021 年</div><div><h3>计算机科学（人工智能方向）· 理学硕士</h3><p class="org">英国曼彻斯特大学</p></div></li>
+      <li><div class="when">2016 年至 2020 年</div><div><h3>计算机科学与人工智能 · 理学学士</h3><p class="org">宁波诺丁汉大学</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s light" id="awards">
+  <div class="wrap">
+    <div class="sh"><span class="mono">07</span><h2>荣誉与科研资助</h2></div>
+    <ul class="brief">
+      <li><span>项目负责人</span><span><strong>上海市超级博士后激励计划</strong><br>AI 智能体驱动的集成电路抛光作用机理与抛光液设计。</span></li>
+      <li><span>核心参与人</span><span><strong>上海市经信委科学智能“百团百项”</strong><br>负责抛光液智能研发平台的技术开发。</span></li>
+      <li><span>项目参与人</span><span><strong>国家自然科学基金</strong><br>300 mm 硅片平坦化添加剂吸附机理与平坦度调控研究。</span></li>
+      <li><span>项目参与人</span><span><strong>中国科学院</strong><br>IGBT 用硅晶圆化学机械抛光技术研究。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s light alt" id="beyond">
+  <div class="wrap">
+    <div class="sh"><span class="mono">08</span><h2>科研之外</h2></div>
+    <a class="film" href="https://www.bilibili.com/video/BV1BiU7zpEig/" target="_blank" rel="noopener">
+      <img src="../images/bilibili-short.jpg" width="1600" height="900" alt="短片《我真的是一个中国人》封面" loading="lazy">
+      <div>
+        <span class="mono">短片 · 05:06 · 2026 年 12 月</span>
+        <h3 lang="zh-CN">我真的是一个中国人</h3>
+        <em>I Really Am Chinese</em>
+        <p>2026 年，上海的程序员请豆包帮他写一封英文申诉信。五年后，旧金山的程序员请 Claude 帮他写一封中文申诉信。两封信里，各有一个词是他们自己加的。</p>
+        <p class="credit">中文科幻伪纪录喜剧，含 AI 生成的影像与声音。</p>
+        <span class="more">前往 B 站观看 ↗</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="s dark contact" id="contact">
+  <div class="wrap">
+    <div class="sh"><span class="mono">09</span><span class="mono">联系</span></div>
+    <h2>联系<em>我</em></h2>
+    <div class="lk">
+      <a href="mailto:huangqi@mail.sim.ac.cn">huangqi@mail.sim.ac.cn</a>
+      <a href="https://github.com/huang-qi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://orcid.org/0009-0002-7302-329X" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark"><div class="wrap"><span>黄琪 · 中国上海</span> <a class="language" lang="en" hreflang="en" href="../" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a> <a href="#top">返回顶部 ↑</a></div></footer>
+
+<script src="../assets/js/home.js"></script>
+</body>
+</html>
