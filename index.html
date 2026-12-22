@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qi Huang 黄琪 | Postdoctoral Researcher</title>
-<meta name="description" content="Qi Huang (黄琪), postdoctoral researcher at SIMIT, CAS and visiting scholar at Shanghai AI Laboratory. Representation learning for materials, knowledge-guided experimental optimization, scientific data engineering, and AI agents for science.">
+<meta name="description" content="Qi Huang (黄琪), postdoctoral researcher at SIMIT, CAS and visiting scholar at Shanghai AI Laboratory. Research on scientific data, materials modeling, experimental design, and AI agents for science.">
 <link rel="canonical" href="https://huang-qi.com/">
 <link rel="alternate" hreflang="en" href="https://huang-qi.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://huang-qi.com/zh/">
@@ -19,12 +19,12 @@
 <meta property="og:image:height" content="1254">
 <meta property="og:image:alt" content="Qi Huang">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="images/silicon-horizon.webp">
-<link rel="stylesheet" href="assets/css/home.css?v=directions1">
+<link rel="preload" as="image" media="(min-aspect-ratio: 9/10)" href="images/river.webp">
+<link rel="stylesheet" href="assets/css/home.css?v=huangpu4">
 <script>
 if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.documentElement.classList.add('opening','waiting');
-  setTimeout(function(){document.documentElement.classList.remove('waiting');},1500);
+  document.documentElement.classList.add('intro');
+  setTimeout(function(){if(!document.documentElement.classList.contains('painted'))document.documentElement.classList.remove('intro');},2200);
 }
 </script>
 </head>
@@ -70,7 +70,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
-      <a href="#beyond">Film</a>
+      <a href="#beyond">Other</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -79,10 +79,18 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <main>
 <section class="hero dark" id="top">
   <div class="plates" aria-hidden="true">
-    <img class="wafer-sky" src="images/silicon-horizon.webp" fetchpriority="high" alt="">
-    <img class="leaf plate-l" src="images/silicon-mask.webp" alt="">
-    <img class="leaf plate-r" src="images/silicon-section.webp" alt="">
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" srcset="images/river-portrait.webp">
+      <img class="river" src="images/river.webp" alt="" fetchpriority="high">
+    </picture>
+    <img class="wafer" src="images/wafer.webp" alt="" fetchpriority="high">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="images/network-mobile.webp">
+      <source media="(max-aspect-ratio: 13/10)" srcset="images/network-narrow.webp">
+      <img class="network" src="images/network.webp" alt="" fetchpriority="high">
+    </picture>
   </div>
+  <canvas class="estuary" aria-hidden="true"></canvas>
   <div class="title-block">
     <span class="other-name" lang="zh-CN">黄琪</span>
     <h1>Qi Huang</h1>
@@ -96,6 +104,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       <a href="https://orcid.org/0009-0002-7302-329X" target="_blank" rel="noopener">ORCID</a>
     </div>
   </div>
+  <button class="replay" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2.5 7.1"/></svg>Replay intro</button>
   <a href="#about" class="down" aria-label="About Qi Huang">
     <svg viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2V32M4 23.5l8 9 8-9"/></svg>
   </a>
@@ -107,7 +116,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     <div class="about">
       <div class="photo" id="photo"><img src="images/qibo.png" alt="Qi Huang" width="1254" height="1254"><span class="ph" aria-hidden="true">黄琪</span></div>
       <div>
-        <p class="lead">I combine machine learning and physics-based modeling to design materials, plan experiments, and improve semiconductor manufacturing.</p>
+        <p class="lead">My research in AI for Science focuses on knowledge acquisition, representation and reasoning for semiconductor materials and process development.</p>
         <p>I am a postdoctoral researcher working with Prof. Wenjie Yu at the <a href="https://www.sim.ac.cn/" target="_blank" rel="noopener">Shanghai Institute of Microsystem and Information Technology</a> (SIMIT). I am also a visiting scholar at <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai AI Laboratory</a>, where I collaborate with Dr. Hongxia Hao.</p>
         <p>I earned my Ph.D. from the University of Chinese Academy of Sciences in 2025. During my doctoral research at SIMIT, I collaborated with Dr. Qibin Zhao at <a href="https://www.riken.jp/en/research/labs/aip/" target="_blank" rel="noopener">RIKEN AIP</a> in Japan.</p>
       </div>
@@ -119,8 +128,8 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   <div class="wrap">
     <div class="sh"><span class="mono">02</span><h2>News</h2></div>
     <ul class="brief">
-      <li><time datetime="2026-12">Dec 2026</time><span>My short film <a href="#beyond"><em>I Really Am Chinese</em></a> trended on Bilibili.</span></li>
-      <li><time datetime="2026-12">Dec 2026</time><span><a href="#jetbo">JetBO</a> was accepted to the AAAI-27 Main Technical Track.</span></li>
+      <li><time datetime="2026-12-19">19 Dec 2026</time><span>I released <a href="#beyond"><em>I Really Am Chinese</em></a>. The film later trended on Bilibili.</span></li>
+      <li><time datetime="2026-12-02">02 Dec 2026</time><span>We received notice that <a href="#jetbo">JetBO</a> was accepted to the AAAI-27 Main Technical Track.</span></li>
     </ul>
   </div>
 </section>
@@ -128,18 +137,79 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <section class="s dark" id="research">
   <div class="wrap">
     <div class="sh"><span class="mono">03</span><h2>Research</h2></div>
-    <div class="topics" aria-label="Research areas">
-      <a href="#materials">Representation learning for materials</a>
-      <a href="#optimization">Knowledge-guided experimental optimization</a>
-      <a href="#data">Scientific data engineering</a>
-      <a href="#agents">Agentic scientific discovery</a>
-    </div>
-    <div class="topic" id="materials">
-      <div class="rs">
-        <h3>Multimodal representations of polymers</h3>
-        <p>We learn a shared representation of polymers from molecular sequences, graphs, 3D structures, and text to predict material properties. We also use physical constraints in neural force fields to preserve key structural features in coarse-grained simulations.</p>
-      </div>
-    <div class="dg d1" id="dg1">
+    <div class="area-list">
+      <details class="topic" name="research-area" id="data">
+        <summary>
+          <span class="area-title">Scientific data engineering</span>
+          <span class="area-abstract">We turn scientific text, tables, and figures into traceable experimental records for materials modeling and knowledge retrieval.</span>
+          <span class="area-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="area-body">
+          <p class="area-method">A curve reports a material property. Its legend identifies the sample, but the preparation conditions may appear several pages earlier. We bring these pieces back together in a single experimental record.</p>
+          <div class="dg data-flow" id="dg-data">
+            <svg class="dg-lines" aria-hidden="true"></svg>
+            <div class="flow-stage">
+              <h4><span>01</span> Collection</h4>
+              <div class="col">
+                <div class="cd" tabindex="0" data-id="sources" data-g="nm ng nt fm fg ft" data-d="Each record retains the document ID, page, and figure or table number.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+                  <b>Scientific literature</b><small>Collect full text, figures, tables, and supplements with source references.</small>
+                </div>
+              </div>
+            </div>
+            <div class="flow-stage">
+              <h4><span>02</span> Multimodal extraction</h4>
+              <div class="col">
+                <div class="cd" tabindex="0" data-id="entities" data-g="nm ng nt" data-d="Agents perform named entity recognition (NER) and resolve material aliases and sample identifiers in context.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>
+                  <b>Scientific information extraction</b><small>Multiple agents identify materials, process parameters, and measured properties in text and tables.</small>
+                </div>
+                <div class="cd" tabindex="0" data-id="figures" data-g="fm fg ft" data-d="Axis calibration turns pixel coordinates into physical quantities. The legend associates each series with its sample.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>
+                  <b>Quantitative chart extraction</b><small>Fig2Data reads axes and legends to convert curves and scatter plots into numerical tables.</small>
+                </div>
+              </div>
+            </div>
+            <div class="flow-stage">
+              <h4><span>03</span> Cross-modal alignment</h4>
+              <div class="col">
+                <div class="cd" tabindex="0" data-id="align" data-g="nm ng nt fm fg ft" data-d="Sample identifiers, units, and test conditions distinguish different measurements on the same material.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>
+                  <b>Experiment reconstruction</b><small>Match each series to its formulation and process using sample IDs and test conditions.</small>
+                </div>
+              </div>
+            </div>
+            <div class="flow-stage">
+              <h4><span>04</span> Applications</h4>
+              <div class="col">
+                <div class="cd" tabindex="0" data-id="structured" data-g="nm fm" data-d="Property prediction models learn from formulations, process conditions, and measured material properties.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-net"/></svg>
+                  <b>Structured datasets</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Machine learning models</small>
+                </div>
+                <div class="cd" tabindex="0" data-id="graph" data-g="ng fg" data-d="In photoresist research, a knowledge graph connects synthesis, properties, and applications so that a question can be answered with relevant evidence.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg>
+                  <b>Materials knowledge graphs</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Retrieval-augmented QA</small>
+                </div>
+                <div class="cd" tabindex="0" data-id="synthetic" data-g="nt ft" data-d="Experimental records ground synthetic questions and reasoning examples for domain-specific language models and agents.">
+                  <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+                  <b>Synthetic training corpora</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Domain-specific LLMs and agents</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
+          <p class="area-caption"><span>The photoresist graph links synthesis methods, material properties, and applications to support evidence-based answers.</span> <a href="#photoresist-kg">View the JCIM paper ↓</a></p>
+        </div>
+      </details>
+      <details class="topic" name="research-area" id="materials">
+        <summary>
+          <span class="area-title">Materials representation learning</span>
+          <span class="area-abstract">We encode polymer composition, sequence, and three-dimensional structure to predict properties such as the glass transition temperature.</span>
+          <span class="area-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="area-body">
+          <p class="area-method">Two copolymers made from the same monomers can behave differently. WCS encodes their ratios and sequence. Uni-Poly combines molecular graphs, conformations, and text. HDP-SC models interactions between chains in coarse-grained simulations.</p>
+          <div class="dg d1" id="dg1">
       <svg class="dg-lines" aria-hidden="true"></svg>
       <div class="col">
         <div class="cd" tabindex="0" data-id="smiles" data-g="smiles" data-d="SMILES — a text encoding of a molecule's structure. One of four views of the same material.">
@@ -166,80 +236,34 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       </div>
     </div>
     <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
-    </div>
-    <div class="topic" id="optimization">
-      <div class="rs">
-        <h3>Optimizing scientific and engineering experiments</h3>
-        <p>We formalize domain knowledge as priors for data-driven models. Our goal is to find better experimental conditions with <strong>10 or fewer samples</strong>. JetBO applies this approach to Bayesian optimization.</p>
-      </div>
+          <div class="area-links"><a href="#wcs">WCS ↓</a><a href="#unipoly">Uni-Poly ↓</a><a href="#hdpsc">HDP-SC ↓</a></div>
+        </div>
+      </details>
+      <details class="topic" name="research-area" id="optimization">
+        <summary>
+          <span class="area-title">Knowledge-guided optimization</span>
+          <span class="area-abstract">We turn physical laws and expert knowledge into model priors. Our goal is to improve process conditions using ten or fewer experimental observations.</span>
+          <span class="area-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="area-body">
+          <p class="area-method">An engineer may know that both low and high temperatures reduce performance, without knowing where the optimum lies. JetBO encodes that qualitative knowledge in a Bayesian optimization model and learns its influence from measurements.</p>
       <div class="steps">
         <div><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Formalize knowledge</b><p>Express physical insights and expert knowledge as trends, likely optima, and interactions between variables.</p></div>
         <div><svg class="ic" aria-hidden="true"><use href="#i-opt"/></svg><b>Build the prior</b><p>Encode these relationships as basis functions. Their weighted sum defines the prior mean of a Gaussian process.</p></div>
         <div><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Calibrate with data</b><p>Fit the weights to the observations to determine how strongly each prior shapes the prediction.</p></div>
         <div><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><b>Choose the next trial</b><p>Use predictions and their uncertainty to choose the next set of experimental conditions.</p></div>
       </div>
-      <a class="more" href="#jetbo">Read the JetBO paper ↓</a>
-    </div>
-    <div class="topic" id="data">
-      <div class="rs">
-        <h3>From scientific literature to training data</h3>
-        <p>A paper may describe a formulation in the text, list process conditions in a table, and plot measurements in a figure. We match each observation to the right sample and experiment, trace it to its source, and build structured datasets and synthetic training corpora.</p>
-      </div>
-      <div class="dg data-flow" id="dg-data">
-        <svg class="dg-lines" aria-hidden="true"></svg>
-        <div class="flow-stage">
-          <h4><span>01</span> Collection</h4>
-          <div class="col">
-            <div class="cd" tabindex="0" data-id="sources" data-g="nm nt fm ft" data-d="Record the source document, page, and figure or table number so each value can be traced back to its source.">
-              <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
-              <b>Scientific literature</b><small>Text, tables, and figures</small>
-            </div>
-          </div>
+          <div class="area-links"><a href="#jetbo">JetBO paper and code ↓</a></div>
         </div>
-        <div class="flow-stage">
-          <h4><span>02</span> Multimodal extraction</h4>
-          <div class="col">
-            <div class="cd" tabindex="0" data-id="entities" data-g="nm nt" data-d="Agents identify materials, sample IDs, and process parameters in text and tables, then reconcile different names for the same entity.">
-              <svg class="ic" aria-hidden="true"><use href="#i-agent"/></svg>
-              <b>Multi-agent named entity recognition</b><small>Materials, samples, and process conditions</small>
-            </div>
-            <div class="cd" tabindex="0" data-id="figures" data-g="fm ft" data-d="Read axes, ticks, and legends, then convert the positions of curves and scatter points into values with units.">
-              <svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>
-              <b>Fig2Data</b><small>Numerical data from plots</small>
-            </div>
-          </div>
-        </div>
-        <div class="flow-stage">
-          <h4><span>03</span> Cross-modal alignment</h4>
-          <div class="col">
-            <div class="cd" tabindex="0" data-id="align" data-g="nm nt fm ft" data-d="Use sample IDs and process conditions to link each plotted series to the matching experiment in the text and tables.">
-              <svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg>
-              <b>Knowledge graph construction</b><small>Link each sample to its conditions and results</small>
-            </div>
-          </div>
-        </div>
-        <div class="flow-stage">
-          <h4><span>04</span> Applications</h4>
-          <div class="col">
-            <div class="cd" tabindex="0" data-id="structured" data-g="nm fm" data-d="Turn each experiment into a training example with formulation and process parameters as inputs and measured properties as targets.">
-              <svg class="ic" aria-hidden="true"><use href="#i-db"/></svg>
-              <b>Structured scientific data</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Machine learning models</small>
-            </div>
-            <div class="cd" tabindex="0" data-id="synthetic" data-g="nt ft" data-d="Generate question-answer pairs and reasoning examples grounded in experimental evidence for domain-specific language models and research agents.">
-              <svg class="ic" aria-hidden="true"><use href="#i-net"/></svg>
-              <b>Synthetic training corpora</b><small><span class="flow-arrow" aria-hidden="true">→ </span>Domain-specific LLMs and agents</small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
-    </div>
-    <div class="topic" id="agents">
-      <div class="rs">
-        <h3>Slurry formulation design</h3>
-        <p>PolySlurry agents retrieve formulations and test conditions from the literature, then compare candidates using simulations and property models.</p>
-      </div>
-    <div class="dg d2" id="dg2">
+      </details>
+      <details class="topic" name="research-area" id="agents">
+        <summary>
+          <span class="area-title">AI agents for science</span>
+          <span class="area-abstract">For polishing slurry design, our agents retrieve past experiments and run predictive models and simulations to shortlist formulations for testing.</span>
+          <span class="area-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="area-body">
+          <div class="dg d2" id="dg2">
       <svg class="dg-lines" aria-hidden="true"></svg>
       <div class="row3">
         <div class="cd" tabindex="0" data-id="kg" data-g="t1" data-d="Knowledge graphs — structured knowledge the agent retrieves and reasons over."><span class="bd"><svg class="ic" aria-hidden="true"><use href="#i-kg"/></svg></span><span><b>Knowledge graphs</b><small>structured domain knowledge</small></span></div>
@@ -259,6 +283,8 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       </div>
     </div>
     <p class="dg-info" aria-live="polite"><span class="ii"></span><span class="it"></span></p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -270,13 +296,13 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       <article>
         <span class="mono">01 / Optimization</span>
         <h3>JetBO</h3>
-        <p>We tested Bayesian optimization with language model priors on five scientific and engineering tasks.</p>
+        <p>JetBO uses domain knowledge to guide Bayesian optimization when experiments are costly. It ranked first among seven methods on all five tasks, including amplifier design and power grid optimization.</p>
         <a href="#jetbo">Paper and code ↓</a>
       </article>
-      <article id="semione">
+      <article>
         <span class="mono">02 / Language models</span>
         <h3>SemiOne</h3>
-        <p>A large language model for semiconductor manufacturing. SemiOne explains process mechanisms, checks calculations, and identifies which conclusions still hold when conditions change.</p>
+        <p>SemiOne assesses which conclusions still hold when semiconductor process conditions change. In a blind internal test on 300 engineering cases in English, it scored 7.78 points above the base model on average.</p>
         <details>
           <summary>EUV lithography example</summary>
           <p><strong>If the light source delivers twice the power, does the printed line get twice as wide?</strong></p>
@@ -284,10 +310,10 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
         </details>
       </article>
       <article>
-        <span class="mono">03 / Materials</span>
-        <h3>PolySlurry</h3>
-        <p>I led the development of a platform that links slurry ingredients and polishing conditions to measured performance.</p>
-        <span class="role">Technical lead · Industry pilot</span>
+        <span class="mono">03 / Materials representation</span>
+        <h3>Uni-Poly</h3>
+        <p>Uni-Poly combines molecular structure and text in a shared representation of polymers. It achieved the highest R² on all five property prediction tasks, including density and electrical resistivity.</p>
+        <a href="#unipoly">View paper ↓</a>
       </article>
     </div>
   </div>
@@ -295,60 +321,75 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 <section class="s light alt" id="publications">
   <div class="wrap">
-    <div class="sh"><span class="mono">05</span><h2>Publications</h2></div>
+    <div class="sh"><span class="mono">05</span><h2>Publications</h2><span class="author-key"><b>*</b> Corresponding author　<b>†</b> Equal contribution</span></div>
     <article class="pub" id="jetbo">
-      <div class="thumb"><img src="images/jetbo.svg" alt="Schematic of a prior curve and a model updated with observations" loading="lazy"><span class="ph" aria-hidden="true">JetBO</span></div>
+      <a class="paper-plate" href="images/jetbo-fig1.webp" target="_blank" rel="noopener" aria-label="Enlarge JetBO · Fig. 1　JetBO workflow for the amplifier optimization task">
+        <span class="thumb"><img src="images/jetbo-fig1.webp" loading="lazy" alt="JetBO workflow for the amplifier optimization task"><span class="ph" aria-hidden="true">JetBO</span></span>
+        <span class="plate-label">Fig. 1<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+      </a>
       <div>
         <div class="meta mono">AAAI-27 · Accepted</div>
         <h3><a href="https://doi.org/10.5281/zenodo.25173533" target="_blank" rel="noopener">JetBO: Bayesian Optimization with LLM-Elicited 2-Jet Geometry and Data-Adaptive Prior Amplitudes</a></h3>
-        <p class="authors"><strong>Qi Huang</strong>, Jiaqi Ren, Jielan Li, Hongxia Hao, Wenjie Yu</p>
+        <p class="authors"><span><strong>Qi Huang</strong></span>, <span>Jiaqi Ren</span>, <span>Jielan Li<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Hongxia Hao<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Wenjie Yu</span></p>
         <p class="venue">Main Technical Track · First author</p>
-        <p class="abs">A language model suggests trends and interactions between variables. Observations determine the strength of each effect.</p>
+        <p class="abs">JetBO uses a language model to infer trends and interactions, then estimates their strength from observations. At step 10, the mean normalized score across five tasks was 0.720 for JetBO and 0.422 for standard GP-EI.</p>
         <div class="resources"><a href="https://doi.org/10.5281/zenodo.25173533" target="_blank" rel="noopener">Extended paper ↗</a> <a href="https://github.com/huang-qi/JetBO" target="_blank" rel="noopener">Code ↗</a> <a href="files/JetBO.bib" download>Extended version · BibTeX ↓</a></div>
       </div>
     </article>
+    <article class="pub" id="photoresist-kg">
+      <a class="paper-plate" href="images/photoresist-fig5.webp" target="_blank" rel="noopener" aria-label="Enlarge JCIM · Fig. 5　Photoresist question answering by category (revised manuscript)">
+        <span class="thumb"><img src="images/photoresist-fig5.webp" loading="lazy" alt="Photoresist question answering by category (revised manuscript)"><span class="ph" aria-hidden="true">JCIM</span></span>
+        <span class="plate-label">Fig. 5<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+      </a>
+      <div>
+        <div class="meta mono">Journal article · Co-corresponding author</div>
+        <h3><a href="https://doi.org/10.1021/acs.jcim.6c02548" target="_blank" rel="noopener">Large Language Model-Driven Knowledge Graph Construction for Photoresist Materials</a></h3>
+        <p class="authors"><span>Bole Sui</span>, <span>Junjie Tan</span>, <span><strong>Qi Huang</strong><sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Lei Zhu<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Jiaping Lin<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Liquan Wang<sup class="corresponding" title="Corresponding author">*</sup></span></p>
+        <p class="venue">Journal of Chemical Information and Modeling · 66(22), 14402–14411 · <time datetime="2026-11-23">23 Nov 2026</time></p>
+        <p class="abs">We built a photoresist knowledge graph from nearly 12,000 papers. Combining keyword searches with graph queries raised accuracy from 76.67% to 95.33% on 150 multiple-choice questions written by domain experts.</p>
+        <div class="resources"><a href="https://doi.org/10.1021/acs.jcim.6c02548" target="_blank" rel="noopener">Paper ↗</a> <a href="https://pubmed.ncbi.nlm.nih.gov/43070940/" target="_blank" rel="noopener">PubMed ↗</a> <a href="files/PhotoresistKG.bib" download>BibTeX ↓</a></div>
+      </div>
+    </article>
     <article class="pub" id="unipoly">
-      <div class="thumb"><img src="images/pub_j1.webp" alt="Uni-Poly multimodal polymer representation" loading="lazy"><span class="ph" aria-hidden="true">UniPoly</span></div>
+      <a class="paper-plate" href="images/unipoly-fig8.jpg" target="_blank" rel="noopener" aria-label="Enlarge Uni-Poly · Fig. 8　Uni-Poly framework for multimodal polymer representations">
+        <span class="thumb"><img src="images/unipoly-fig8.jpg" loading="lazy" alt="Uni-Poly framework for multimodal polymer representations"><span class="ph" aria-hidden="true">Uni-Poly</span></span>
+        <span class="plate-label">Fig. 8<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+      </a>
       <div>
         <div class="meta mono">Co-first author</div>
         <h3><a href="https://doi.org/10.1038/s41524-025-01652-z" target="_blank" rel="noopener">Unified multimodal multidomain polymer representation for property prediction</a></h3>
-        <p class="authors"><strong>Qi Huang</strong><sup>†</sup>, Yedi Li<sup>†</sup>, Lei Zhu, Qibin Zhao, Wenjie Yu <span class="equal">† Equal contribution</span></p>
+        <p class="authors"><span><strong>Qi Huang</strong><sup title="Equal contribution">†</sup></span>, <span>Yedi Li<sup title="Equal contribution">†</sup></span>, <span>Lei Zhu<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Qibin Zhao<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Wenjie Yu</span></p>
         <p class="venue">npj Computational Materials · 11, 153 · 2025</p>
-        <p class="abs">Uni-Poly combines molecular structures, numerical descriptors and text to predict polymer properties across multiple datasets.</p>
+        <p class="abs">Uni-Poly uses contrastive learning to align structural and textual representations of each polymer, then combines them through attention. For melting point prediction, it achieved an R² of 0.618 versus 0.567 for the strongest baseline.</p>
         <div class="resources"><a href="https://doi.org/10.1038/s41524-025-01652-z" target="_blank" rel="noopener">Paper ↗</a> <a href="files/UniPoly.bib" download>BibTeX ↓</a></div>
       </div>
     </article>
     <article class="pub" id="hdpsc">
-      <div class="thumb"><img src="images/pub_j2.webp" alt="Hierarchical deep potential model" loading="lazy"><span class="ph" aria-hidden="true">HDPSC</span></div>
+      <a class="paper-plate" href="images/hdpsc-fig1.webp" target="_blank" rel="noopener" aria-label="Enlarge HDP-SC · Fig. 1　HDP-SC workflow for coarse-grained potentials">
+        <span class="thumb"><img src="images/hdpsc-fig1.webp" loading="lazy" alt="HDP-SC workflow for coarse-grained potentials"><span class="ph" aria-hidden="true">HDP-SC</span></span>
+        <span class="plate-label">Fig. 1<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+      </a>
       <div>
         <div class="meta mono">Co-first author</div>
         <h3><a href="https://doi.org/10.1021/acs.jcim.4c02042" target="_blank" rel="noopener">Hierarchical Deep Potential with Structure Constraints for Efficient Coarse-Grained Modeling</a></h3>
-        <p class="authors"><strong>Qi Huang</strong><sup>†</sup>, Yedi Li<sup>†</sup>, Lei Zhu, Wenjie Yu <span class="equal">† Equal contribution</span></p>
+        <p class="authors"><span><strong>Qi Huang</strong><sup title="Equal contribution">†</sup></span>, <span>Yedi Li<sup title="Equal contribution">†</sup></span>, <span>Lei Zhu<sup class="corresponding" title="Corresponding author">*</sup></span>, <span>Wenjie Yu</span></p>
         <p class="venue">Journal of Chemical Information and Modeling · 65(7), 3203–3214 · 2025</p>
-        <p class="abs">A physics-based structural prior helps a neural potential preserve molecular structure in faster, coarse-grained simulations.</p>
+        <p class="abs">HDP-SC adds structural constraints to a neural network potential for coarse-grained simulations. Without retraining, it reproduced the reference radial distribution functions in a polystyrene system four times the size of the training system.</p>
         <div class="resources"><a href="https://doi.org/10.1021/acs.jcim.4c02042" target="_blank" rel="noopener">Paper ↗</a> <a href="https://github.com/huang-qi/HDP-SC" target="_blank" rel="noopener">Code ↗</a> <a href="files/HDPSC.bib" download>BibTeX ↓</a></div>
       </div>
     </article>
     <article class="pub" id="wcs">
-      <div class="thumb"><img src="images/pub_j3.gif" alt="Weighted-Chained-SMILES representation of copolymers" loading="lazy"><span class="ph" aria-hidden="true">WCS</span></div>
+      <a class="paper-plate" href="images/wcs-fig1.webp" target="_blank" rel="noopener" aria-label="Enlarge WCS · Fig. 1　Monomer sequences and chained SMILES for copolymers">
+        <span class="thumb"><img src="images/wcs-fig1.webp" loading="lazy" alt="Monomer sequences and chained SMILES for copolymers"><span class="ph" aria-hidden="true">WCS</span></span>
+        <span class="plate-label">Fig. 1<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+      </a>
       <div>
         <div class="meta mono">Co-first author</div>
         <h3><a href="https://doi.org/10.1021/acsapm.3c02715" target="_blank" rel="noopener">Enhancing Copolymer Property Prediction through the Weighted-Chained-SMILES Machine Learning Framework</a></h3>
-        <p class="authors"><strong>Qi Huang</strong><sup>†</sup>, Zuowei Chen<sup>†</sup>, Ziwei Lin, Weimin Li, Wenjie Yu, Lei Zhu <span class="equal">† Equal contribution</span></p>
+        <p class="authors"><span><strong>Qi Huang</strong><sup title="Equal contribution">†</sup></span>, <span>Zuowei Chen<sup title="Equal contribution">†</sup></span>, <span>Ziwei Lin</span>, <span>Weimin Li</span>, <span>Wenjie Yu</span>, <span>Lei Zhu<sup class="corresponding" title="Corresponding author">*</sup></span></p>
         <p class="venue">ACS Applied Polymer Materials · 6(7), 3666–3675 · 2024</p>
-        <p class="abs">Weighted-Chained-SMILES encodes the sequence and relative amounts of monomers so a model can distinguish copolymers with the same building blocks.</p>
+        <p class="abs">WCS encodes monomer ratios and sequence in a representative polymer chain. With WCS, a graph convolutional network cut the mean absolute error for glass transition temperature by 43% compared with weighted monomer features.</p>
         <div class="resources"><a href="https://doi.org/10.1021/acsapm.3c02715" target="_blank" rel="noopener">Paper ↗</a> <a href="files/WCS.bib" download>BibTeX ↓</a></div>
-      </div>
-    </article>
-    <article class="pub" id="polyamines">
-      <div class="thumb"><img src="images/pub_j4.jpg" alt="Polyamine adsorption on a silicon surface" loading="lazy"><span class="ph" aria-hidden="true">Polyamines</span></div>
-      <div>
-        <div class="meta mono">Journal article</div>
-        <h3><a href="https://doi.org/10.3390/nano14010127" target="_blank" rel="noopener">Mechanism Exploration of the Effect of Polyamines on the Polishing Rate of Silicon Chemical Mechanical Polishing: A Study Combining Simulations and Experiments</a></h3>
-        <p class="authors">Ziwei Lin, Junli Zhu, <strong>Qi Huang</strong>, Lei Zhu, Weimin Li, Wenjie Yu</p>
-        <p class="venue">Nanomaterials · 14(1), 127 · 2024</p>
-        <p class="abs">Simulations and polishing experiments show how polyamines adsorb on silicon and affect the material removal rate.</p>
-        <div class="resources"><a href="https://doi.org/10.3390/nano14010127" target="_blank" rel="noopener">Paper ↗</a> <a href="files/Polyamines.bib" download>BibTeX ↓</a></div>
       </div>
     </article>
   </div>
@@ -387,7 +428,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     <a class="film" href="https://www.bilibili.com/video/BV1BiU7zpEig/" target="_blank" rel="noopener">
       <img src="images/bilibili-short.jpg" width="1600" height="900" alt="Cover of the short film I Really Am Chinese" loading="lazy">
       <div>
-        <span class="mono">Short film · 05:06 · Dec 2026</span>
+        <span class="mono">Short film · 05:06 · 19 Dec 2026</span>
         <h3 lang="zh-CN">我真的是一个中国人</h3>
         <em>I Really Am Chinese</em>
         <p>Shanghai, 2026. A programmer asks Doubao to write an appeal in English. Five years later in San Francisco, another programmer asks Claude to write one in Chinese. Each adds one word.</p>
@@ -410,9 +451,18 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   </div>
 </section>
 </main>
+<dialog class="figure-view" aria-labelledby="figure-label">
+  <div class="figure-bar">
+    <span id="figure-label"></span>
+    <a target="_blank" rel="noopener">Open image ↗</a>
+    <form method="dialog"><button type="submit" aria-label="Close image" autofocus>×</button></form>
+  </div>
+  <img alt="">
+</dialog>
+
 
 <footer class="dark"><div class="wrap"><span>Qi Huang · Shanghai, China</span> <a class="language" lang="zh-CN" hreflang="zh-CN" href="zh/" aria-label="切换到中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a> <a href="#top">Back to top ↑</a></div></footer>
 
-<script src="assets/js/home.js?v=directions1"></script>
+<script src="assets/js/home.js?v=huangpu4"></script>
 </body>
 </html>
